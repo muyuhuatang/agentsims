@@ -1,0 +1,2 @@
+# Check out text files with LF on every platform so SHA256SUMS.txt stays valid.
+* text=auto eol=lf
