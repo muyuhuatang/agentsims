@@ -7,15 +7,29 @@ their actions through SQLite records, terminal replay, or a local HTTP API.
 This source release contains the original Python simulator, four example
 scenarios, four notebooks, nine cookbook guides, and a FastAPI demo. It does not
 include the separately deployed website, historical run data, or deployment
-archives. It has not been published to PyPI yet; install it from source.
+archives.
 
 Source: <https://github.com/muyuhuatang/agentsims> ·
+PyPI: <https://pypi.org/project/agentsims/> ·
 Website: <https://agentsims.agentsnet.org>
+
+## Install
+
+Requires Python 3.10 or later. To use the library in your own code:
+
+```sh
+python -m pip install agentsims
+```
+
+Optional extras: `agentsims[demo]` for the FastAPI demo, `agentsims[notebooks]`
+for JupyterLab and Matplotlib, and `agentsims[retriever]` for DuckDuckGo search.
+
+The PyPI package contains only the library. To run the offline example, scenario
+scripts, notebooks, or demo API, install from source instead.
 
 ## Install from source
 
-Requires Python 3.10 or later. Clone the repository, then create and activate a
-virtual environment:
+Clone the repository, then create and activate a virtual environment:
 
 ```sh
 git clone https://github.com/muyuhuatang/agentsims.git
