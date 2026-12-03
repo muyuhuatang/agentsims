@@ -10,9 +10,8 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime
 
-from agentsims.core.memory import Event
+from agentsims.core.memory import Event, utc_now
 from agentsims.llm.base import BaseLLM
 from agentsims.retriever.fetcher import FetchResult
 
@@ -112,7 +111,7 @@ class ResultSynthesizer:
                         domain=domain,
                         source=f"retriever:{source}",
                         content=content,
-                        timestamp=datetime.utcnow(),
+                        timestamp=utc_now(),
                     ))
             return events
         except Exception:

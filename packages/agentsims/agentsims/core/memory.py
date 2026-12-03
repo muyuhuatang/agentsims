@@ -1,9 +1,14 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from pydantic import BaseModel, Field
+
+
+def utc_now() -> datetime:
+    """Current time as a timezone-aware UTC datetime."""
+    return datetime.now(timezone.utc)
 
 
 class Event(BaseModel):
@@ -12,7 +17,7 @@ class Event(BaseModel):
     domain: str      # geopolitics | economics | military | health | other
     source: str      # agent name or "system" / "crawler"
     content: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=utc_now)
 
     def to_text(self) -> str:
         return f"[tick {self.tick}] ({self.source}) {self.content}"

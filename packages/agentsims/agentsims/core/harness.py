@@ -129,7 +129,10 @@ class SimulationResults(BaseModel):
         self.logger.report()
         if self.run_id:
             from rich.console import Console
-            Console().print(f"\n  [dim]Run ID: {self.run_id}  (persisted to agentsims.db)[/dim]")
+            from rich.markup import escape
+            location = getattr(self.db, "path", None)
+            where = escape(str(location)) if location is not None else "the simulation database"
+            Console().print(f"\n  [dim]Run ID: {self.run_id}  (persisted to {where})[/dim]")
 
     def replay(self, start: int = 0, end: Optional[int] = None) -> None:
         self.logger.replay(start=start, end=end)

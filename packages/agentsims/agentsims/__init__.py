@@ -34,7 +34,7 @@ from agentsims.retriever.engine import RetrieverEngine
 from agentsims.retriever.fetcher import BaseWebFetcher, MockFetcher, DuckDuckGoFetcher, TavilyFetcher
 from agentsims.retriever.detector import LoopDetector, InfoGapDetector
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     # Core
     "Simulation",

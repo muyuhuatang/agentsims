@@ -60,6 +60,11 @@ class SimDatabase:
             self._apply_schema()
             self._reap_stale_runs()
 
+    @property
+    def path(self) -> Path:
+        """Location of the SQLite file, as given to the constructor."""
+        return self._path
+
     def close(self) -> None:
         with self._lock:
             self._conn.close()

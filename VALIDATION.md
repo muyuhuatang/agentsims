@@ -1,5 +1,20 @@
 # Local validation
 
+## 2026-12-03: 0.1.1
+
+Validated the changes listed in [RELEASE.md](RELEASE.md#011-2026-12-03) on Windows,
+with every dependency resolved fresh from PyPI into a new virtual environment for
+each Python version.
+
+| Check | Result |
+|---|---|
+| Offline pytest regression suite | 19 passed on each of CPython 3.10.19, 3.11.14, 3.12.12, 3.13.12, and 3.14.6, including two new tests and the four notebook executions |
+| Warnings | No `datetime.utcnow()` deprecation or pytest-asyncio configuration warnings; only Matplotlib's headless-backend notice in three notebooks |
+| New tests against 0.1.0 code | The report-path test, the UTC timestamp test, and the extended retrieval test fail on the 0.1.0 source and pass on 0.1.1 |
+| Distribution build | Source distribution and wheel built with Hatchling 1.33.0; `twine check` passed for both files |
+| Wheel installation | Installed the wheel into a clean Python 3.12 environment; the offline example run with `--db out/demo-run.db` reports `persisted to out\demo-run.db` |
+| Ruff | Same findings as 0.1.0 under ruff 0.17.6 default rules, except the removed `utcnow` finding and one unused `noqa` on a new import that follows the existing pattern |
+
 ## 2026-12-02: pre-publication fixes
 
 Revalidated after the fixes listed in [RELEASE.md](RELEASE.md#pre-publication-fixes-2026-12-02),

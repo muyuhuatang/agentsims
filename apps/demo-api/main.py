@@ -29,6 +29,7 @@ from fastapi.middleware.cors import CORSMiddleware
 _ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_ROOT / "packages" / "agentsims"))
 
+from agentsims import __version__  # noqa: E402
 from agentsims.db.database import SimDatabase  # noqa: E402
 
 DB_PATH = os.environ.get("AGENTSIMS_DB", str(_ROOT / "agentsims.db"))
@@ -36,7 +37,7 @@ DB_PATH = os.environ.get("AGENTSIMS_DB", str(_ROOT / "agentsims.db"))
 app = FastAPI(
     title="AgentSims Demo API",
     description="Read-only API over the Skynet simulation database.",
-    version="0.1.0",
+    version=__version__,
 )
 
 app.add_middleware(

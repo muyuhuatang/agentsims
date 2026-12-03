@@ -58,6 +58,24 @@ version is replaced by this package.
 - Added a GitHub Actions workflow that runs the offline tests and the build on
   Python 3.10–3.14.
 
+## 0.1.1 (2026-12-03)
+
+- `SimulationResults.report()` now names the database file the run was written
+  to. It used to say `agentsims.db` even when `--db` or `db_path` chose another
+  file; the data itself was always written to the chosen file. `SimDatabase`
+  exposes that location as the read-only `path` property.
+- Event timestamps are timezone-aware UTC values from `datetime.now(timezone.utc)`
+  instead of naive `datetime.utcnow()` values, which Python 3.12 deprecates.
+  Timestamps serialized in persisted world states, retrieval records, and exports
+  now end in `Z` (for example `2026-12-03T01:00:00.123456Z`). Records written by
+  0.1.0 have no offset.
+- `pytest.ini` sets `asyncio_default_fixture_loop_scope = function`, which removes
+  the pytest-asyncio configuration warning.
+- The package README, shown on PyPI, starts with `pip install agentsims` and the
+  optional extras. It describes the source checkout as the way to get the offline
+  example, scenarios, notebooks, and demo API.
+- The demo API reports the installed package version instead of a fixed `0.1.0`.
+
 ## Known limitations
 
 The scenarios and mock retrieval snippets are synthetic examples, not forecasts

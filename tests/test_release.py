@@ -5,12 +5,14 @@ import importlib.util
 import json
 import runpy
 import sqlite3
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from agentsims import BaseLLM, RoleCard, Scenario, SimDatabase, Simulation, Tier
+from agentsims.core.memory import Event
 from agentsims.core.updater import BaseWorldUpdater
 from agentsims.llm.anthropic import AnthropicLLM
 from agentsims.retriever import RetrieverEngine
@@ -68,6 +70,7 @@ def test_custom_async_llm_persists_and_replays(tmp_path):
         results.db.close()
 
 
+@pytest.mark.filterwarnings("error:datetime.datetime.utcnow:DeprecationWarning")
 def test_retrieval_is_persisted_without_network(tmp_path):
     scenario = simple_scenario()
     scenario.ticks = 4
@@ -79,8 +82,28 @@ def test_retrieval_is_persisted_without_network(tmp_path):
         assert records
         assert records[0]["queries"] == ["trade policy"]
         assert records[0]["injected_events"][0]["content"] == "Fixture policy context"
+        assert records[0]["injected_events"][0]["timestamp"].endswith("Z")
     finally:
         results.db.close()
+
+
+def test_event_timestamps_are_utc_aware():
+    event = Event(tick=1, type="news", domain="other", source="system", content="Fixture")
+    assert event.timestamp.utcoffset() == timedelta(0)
+
+
+def test_report_names_the_database_it_wrote(tmp_path, capsys):
+    path = tmp_path / "custom-name.db"
+    results = Simulation(simple_scenario(), llm=FakeLLM(), db_path=str(path), verbose=False).run()
+    try:
+        capsys.readouterr()
+        results.report()
+        # Rich wraps long paths at the console width; compare without whitespace.
+        output = "".join(capsys.readouterr().out.split())
+    finally:
+        results.db.close()
+    assert "persistedto" + str(path) in output
+    assert "persistedtoagentsims.db" not in output
 
 
 def test_async_entry_point_preserves_asyncio(tmp_path):
