@@ -165,6 +165,18 @@ python -m build ./packages/agentsims
 Tests use fake LLMs and temporary databases, with no credentials or paid calls.
 Install `matplotlib` (or the `notebooks` extra) to include notebook execution tests;
 otherwise those four checks are skipped.
+
+Two opt-in tests in `tests/test_live.py` call the real Anthropic API, so they are
+billed: one simulation tick with a FULL, a LITE, and a RULE agent, and one
+retrieval query formulation and synthesis. They read `ANTHROPIC_API_KEY` from the
+environment or `.env`. A run costs at most about US$0.05, and each test fails if
+its measured cost exceeds US$0.10. They are skipped unless you opt in:
+
+```sh
+AGENTSIMS_LIVE=1 python -m pytest -m live -v -s
+# Windows PowerShell: $env:AGENTSIMS_LIVE = "1"; python -m pytest -m live -v -s
+```
+
 The wheel contains the library; the source repository also contains examples,
 notebooks, and the API. See [RELEASE.md](RELEASE.md) for extraction scope and
 known limitations and [VALIDATION.md](VALIDATION.md) for the local test record.

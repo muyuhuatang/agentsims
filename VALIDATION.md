@@ -1,5 +1,17 @@
 # Local validation
 
+## 2026-12-06: live Anthropic API check
+
+Ran the opt-in tests in `tests/test_live.py` against the live Anthropic API with
+agentsims 0.1.1 source, CPython 3.13.12 on Windows, and Anthropic SDK 2.16.0.
+
+| Check | Result |
+|---|---|
+| Simulation tick | Run completed. Northland (FULL, `claude-sonnet-4-6`) used 878 tokens and returned 2 actions. Trade Council (LITE, `claude-haiku-4-5`) used 866 tokens and returned 3 actions. Both replies were valid JSON; the RULE agent used 0 tokens |
+| Retrieval | Query formulation returned 3 queries, and synthesis turned the fixture into 1 event with a UTC timestamp |
+| Cost | Simulation US$0.00955 (991 input, 753 output tokens); retrieval US$0.00167 (717 input, 190 output tokens). Estimated from the package's price table, not a billing record |
+| Default suite | Without `AGENTSIMS_LIVE=1`: 19 passed, 2 skipped |
+
 ## 2026-12-03: 0.1.1
 
 Validated the changes listed in [RELEASE.md](RELEASE.md#011-2026-12-03) on Windows,
@@ -81,3 +93,7 @@ python -m pytest -q
 python -m build ./packages/agentsims
 sha256sum -c SHA256SUMS.txt
 ```
+
+`python -m pytest -q` skips the two live API tests. To run them (billed, at most
+about US$0.05), set `ANTHROPIC_API_KEY` in the environment or `.env`, then run
+`AGENTSIMS_LIVE=1 python -m pytest -m live -v -s`.
